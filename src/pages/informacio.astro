@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/layout.astro";
+import Titol from "../components/titol.astro";
+import cv from "../../data/cv.json";
+
+---
+
+<Layout>
+  <Titol
+    title="Information"
+    subtitle="Experiència professional"
+  />
+
+  {cv.experience.map((job) => (
+    <article>
+      <h2>{job.position}</h2>
+      <p>
+        {job.company} · {job.location}
+      </p>
+      <p>{job.duration}</p>
+
+      <ul>
+        {job.responsibilities.map((task) => (
+          <li>{task}</li>
+        ))}
+      </ul>
+    </article>
+  ))}
+</Layout>

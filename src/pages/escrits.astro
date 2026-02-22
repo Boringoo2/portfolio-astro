@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/layout.astro";
+import Titol from "../components/titol.astro";
+import cv from "../../data/cv.json";
+
+---
+
+<Layout>
+  <Titol
+    title="Writing"
+    subtitle="Articles recents"
+  />
+
+  <ul>
+    {cv.blog_posts.map((post) => (
+      <li>
+        <article>
+          <h2>{post.title}</h2>
+          <p>{post.summary}</p>
+          <time>{post.date}</time>
+        </article>
+      </li>
+    ))}
+  </ul>
+</Layout>

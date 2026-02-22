@@ -1,0 +1,33 @@
+---
+import Layout from "../../layouts/layout.astro";
+import cv from "../../data/cv.json";
+
+export async function getStaticPaths() {
+  return cv.projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project }
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<Layout>
+  <section class="project-detail">
+    <h1>{project.name}</h1>
+
+    <img src={project.image} alt={project.name} />
+
+    <p>{project.description}</p>
+
+    <div class="project-buttons">
+      <a class="boton" href={project.url} target="_blank">
+        Veure projecte
+      </a>
+
+      <a class="boton secondary" href="/">
+        Tornar
+      </a>
+    </div>
+  </section>
+</Layout>
